@@ -12,11 +12,14 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as DemandRouteImport } from './routes/demand'
+import { Route as HelpRouteImport } from './routes/help'
 import { Route as MarketplaceRouteImport } from './routes/marketplace'
 import { Route as PricesRouteImport } from './routes/prices'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as RoadmapRouteImport } from './routes/roadmap'
 import { Route as ServicesRouteImport } from './routes/services'
+import { Route as TermsRouteImport } from './routes/terms'
 import { Route as TransportRouteImport } from './routes/transport'
 import { Route as CropCropIdRouteImport } from './routes/crop.$cropId'
 
@@ -35,6 +38,11 @@ const DemandRoute = DemandRouteImport.update({
   path: '/demand',
   getParentRoute: () => rootRouteImport,
 } as any)
+const HelpRoute = HelpRouteImport.update({
+  id: '/help',
+  path: '/help',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MarketplaceRoute = MarketplaceRouteImport.update({
   id: '/marketplace',
   path: '/marketplace',
@@ -43,6 +51,11 @@ const MarketplaceRoute = MarketplaceRouteImport.update({
 const PricesRoute = PricesRouteImport.update({
   id: '/prices',
   path: '/prices',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RegisterRoute = RegisterRouteImport.update({
@@ -60,6 +73,11 @@ const ServicesRoute = ServicesRouteImport.update({
   path: '/services',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TransportRoute = TransportRouteImport.update({
   id: '/transport',
   path: '/transport',
@@ -75,11 +93,14 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/demand': typeof DemandRoute
+  '/help': typeof HelpRoute
   '/marketplace': typeof MarketplaceRoute
   '/prices': typeof PricesRoute
+  '/privacy': typeof PrivacyRoute
   '/register': typeof RegisterRoute
   '/roadmap': typeof RoadmapRoute
   '/services': typeof ServicesRoute
+  '/terms': typeof TermsRoute
   '/transport': typeof TransportRoute
   '/crop/$cropId': typeof CropCropIdRoute
 }
@@ -87,11 +108,14 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/demand': typeof DemandRoute
+  '/help': typeof HelpRoute
   '/marketplace': typeof MarketplaceRoute
   '/prices': typeof PricesRoute
+  '/privacy': typeof PrivacyRoute
   '/register': typeof RegisterRoute
   '/roadmap': typeof RoadmapRoute
   '/services': typeof ServicesRoute
+  '/terms': typeof TermsRoute
   '/transport': typeof TransportRoute
   '/crop/$cropId': typeof CropCropIdRoute
 }
@@ -100,11 +124,14 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/demand': typeof DemandRoute
+  '/help': typeof HelpRoute
   '/marketplace': typeof MarketplaceRoute
   '/prices': typeof PricesRoute
+  '/privacy': typeof PrivacyRoute
   '/register': typeof RegisterRoute
   '/roadmap': typeof RoadmapRoute
   '/services': typeof ServicesRoute
+  '/terms': typeof TermsRoute
   '/transport': typeof TransportRoute
   '/crop/$cropId': typeof CropCropIdRoute
 }
@@ -114,11 +141,14 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/demand'
+    | '/help'
     | '/marketplace'
     | '/prices'
+    | '/privacy'
     | '/register'
     | '/roadmap'
     | '/services'
+    | '/terms'
     | '/transport'
     | '/crop/$cropId'
   fileRoutesByTo: FileRoutesByTo
@@ -126,11 +156,14 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/demand'
+    | '/help'
     | '/marketplace'
     | '/prices'
+    | '/privacy'
     | '/register'
     | '/roadmap'
     | '/services'
+    | '/terms'
     | '/transport'
     | '/crop/$cropId'
   id:
@@ -138,11 +171,14 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/demand'
+    | '/help'
     | '/marketplace'
     | '/prices'
+    | '/privacy'
     | '/register'
     | '/roadmap'
     | '/services'
+    | '/terms'
     | '/transport'
     | '/crop/$cropId'
   fileRoutesById: FileRoutesById
@@ -151,11 +187,14 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRoute: typeof AdminRoute
   DemandRoute: typeof DemandRoute
+  HelpRoute: typeof HelpRoute
   MarketplaceRoute: typeof MarketplaceRoute
   PricesRoute: typeof PricesRoute
+  PrivacyRoute: typeof PrivacyRoute
   RegisterRoute: typeof RegisterRoute
   RoadmapRoute: typeof RoadmapRoute
   ServicesRoute: typeof ServicesRoute
+  TermsRoute: typeof TermsRoute
   TransportRoute: typeof TransportRoute
   CropCropIdRoute: typeof CropCropIdRoute
 }
@@ -183,6 +222,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DemandRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/help': {
+      id: '/help'
+      path: '/help'
+      fullPath: '/help'
+      preLoaderRoute: typeof HelpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/marketplace': {
       id: '/marketplace'
       path: '/marketplace'
@@ -195,6 +241,13 @@ declare module '@tanstack/react-router' {
       path: '/prices'
       fullPath: '/prices'
       preLoaderRoute: typeof PricesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/register': {
@@ -218,6 +271,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/transport': {
       id: '/transport'
       path: '/transport'
@@ -239,11 +299,14 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRoute,
   DemandRoute: DemandRoute,
+  HelpRoute: HelpRoute,
   MarketplaceRoute: MarketplaceRoute,
   PricesRoute: PricesRoute,
+  PrivacyRoute: PrivacyRoute,
   RegisterRoute: RegisterRoute,
   RoadmapRoute: RoadmapRoute,
   ServicesRoute: ServicesRoute,
+  TermsRoute: TermsRoute,
   TransportRoute: TransportRoute,
   CropCropIdRoute: CropCropIdRoute,
 }
