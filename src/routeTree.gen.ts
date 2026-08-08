@@ -10,7 +10,9 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DemandRouteImport } from './routes/demand'
 import { Route as MarketplaceRouteImport } from './routes/marketplace'
+import { Route as PricesRouteImport } from './routes/prices'
 import { Route as CropCropIdRouteImport } from './routes/crop.$cropId'
 
 const IndexRoute = IndexRouteImport.update({
@@ -18,9 +20,19 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DemandRoute = DemandRouteImport.update({
+  id: '/demand',
+  path: '/demand',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MarketplaceRoute = MarketplaceRouteImport.update({
   id: '/marketplace',
   path: '/marketplace',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PricesRoute = PricesRouteImport.update({
+  id: '/prices',
+  path: '/prices',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CropCropIdRoute = CropCropIdRouteImport.update({
@@ -31,31 +43,40 @@ const CropCropIdRoute = CropCropIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/demand': typeof DemandRoute
   '/marketplace': typeof MarketplaceRoute
+  '/prices': typeof PricesRoute
   '/crop/$cropId': typeof CropCropIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/demand': typeof DemandRoute
   '/marketplace': typeof MarketplaceRoute
+  '/prices': typeof PricesRoute
   '/crop/$cropId': typeof CropCropIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/demand': typeof DemandRoute
   '/marketplace': typeof MarketplaceRoute
+  '/prices': typeof PricesRoute
   '/crop/$cropId': typeof CropCropIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/marketplace' | '/crop/$cropId'
+  fullPaths: '/' | '/demand' | '/marketplace' | '/prices' | '/crop/$cropId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/marketplace' | '/crop/$cropId'
-  id: '__root__' | '/' | '/marketplace' | '/crop/$cropId'
+  to: '/' | '/demand' | '/marketplace' | '/prices' | '/crop/$cropId'
+  id:
+    '__root__' | '/' | '/demand' | '/marketplace' | '/prices' | '/crop/$cropId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DemandRoute: typeof DemandRoute
   MarketplaceRoute: typeof MarketplaceRoute
+  PricesRoute: typeof PricesRoute
   CropCropIdRoute: typeof CropCropIdRoute
 }
 
@@ -68,11 +89,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/demand': {
+      id: '/demand'
+      path: '/demand'
+      fullPath: '/demand'
+      preLoaderRoute: typeof DemandRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/marketplace': {
       id: '/marketplace'
       path: '/marketplace'
       fullPath: '/marketplace'
       preLoaderRoute: typeof MarketplaceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/prices': {
+      id: '/prices'
+      path: '/prices'
+      fullPath: '/prices'
+      preLoaderRoute: typeof PricesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/crop/$cropId': {
@@ -87,9 +122,21 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DemandRoute: DemandRoute,
   MarketplaceRoute: MarketplaceRoute,
+  PricesRoute: PricesRoute,
   CropCropIdRoute: CropCropIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
