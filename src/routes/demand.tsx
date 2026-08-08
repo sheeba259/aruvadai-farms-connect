@@ -22,7 +22,7 @@ export const Route = createFileRoute("/demand")({
       },
     ],
   }),
-  component: DemandBoard;
+  component: DemandBoard,
 });
 
 function DemandBoard() {
