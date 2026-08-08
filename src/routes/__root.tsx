@@ -82,15 +82,21 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "அறுவடை Aruvadai — TN Agri Marketplace" },
+      { title: "அறுவடை Aruvadai — தமிழ்நாடு விவசாய சந்தை முன்மாதிரி" },
       {
         name: "description",
         content:
-          "Aruvadai — a Tamil Nadu Government-style digital agriculture marketplace prototype connecting verified farmers, buyers and transport partners.",
+          "Verified Tamil Nadu farmers, live per-kg auctions, instant buy, pre-booking, today's market prices and smart transport — a government-style agriculture marketplace prototype.",
       },
       { name: "author", content: "Aruvadai Prototype" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:title", content: "அறுவடை Aruvadai — தமிழ்நாடு விவசாய சந்தை முன்மாதிரி" },
+      { name: "twitter:title", content: "அறுவடை Aruvadai — தமிழ்நாடு விவசாய சந்தை முன்மாதிரி" },
+      { property: "og:description", content: "Verified Tamil Nadu farmers, live per-kg auctions, instant buy, pre-booking, today's market prices and smart transport — a government-style agriculture marketplace prototype." },
+      { name: "twitter:description", content: "Verified Tamil Nadu farmers, live per-kg auctions, instant buy, pre-booking, today's market prices and smart transport — a government-style agriculture marketplace prototype." },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/d841d25b0b2226f933745324cce4832a/id-preview-b682acaf--affbc78e-ba39-40d0-905e-def2979104cd.lovable.app-1786181012868.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/d841d25b0b2226f933745324cce4832a/id-preview-b682acaf--affbc78e-ba39-40d0-905e-def2979104cd.lovable.app-1786181012868.png" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },

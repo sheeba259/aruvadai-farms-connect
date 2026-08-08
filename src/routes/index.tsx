@@ -30,11 +30,11 @@ export const Route = createFileRoute("/")({
         content:
           "Verified Tamil Nadu farmers, live per-kg auctions, instant buy, pre-booking, today's market prices and smart transport — a government-style agriculture marketplace prototype.",
       },
-      { property: "og:title", content: "அறுவடை Aruvadai — TN Agriculture Marketplace Prototype" },
+      { property: "og:title", content: "அறுவடை Aruvadai — தமிழ்நாடு விவசாய சந்தை முன்மாதிரி" },
       {
         property: "og:description",
         content:
-          "Nearby verified farmers, transparent auctions, pre-booking and smart transportation in Tamil and English.",
+          "Verified Tamil Nadu farmers, live per-kg auctions, instant buy, pre-booking, today's market prices and smart transport — a government-style agriculture marketplace prototype.",
       },
     ],
   }),
