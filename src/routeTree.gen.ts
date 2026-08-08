@@ -10,16 +10,24 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminRouteImport } from './routes/admin'
 import { Route as DemandRouteImport } from './routes/demand'
 import { Route as MarketplaceRouteImport } from './routes/marketplace'
 import { Route as PricesRouteImport } from './routes/prices'
 import { Route as RegisterRouteImport } from './routes/register'
+import { Route as RoadmapRouteImport } from './routes/roadmap'
+import { Route as ServicesRouteImport } from './routes/services'
 import { Route as TransportRouteImport } from './routes/transport'
 import { Route as CropCropIdRouteImport } from './routes/crop.$cropId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DemandRoute = DemandRouteImport.update({
@@ -42,6 +50,16 @@ const RegisterRoute = RegisterRouteImport.update({
   path: '/register',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RoadmapRoute = RoadmapRouteImport.update({
+  id: '/roadmap',
+  path: '/roadmap',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesRoute = ServicesRouteImport.update({
+  id: '/services',
+  path: '/services',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TransportRoute = TransportRouteImport.update({
   id: '/transport',
   path: '/transport',
@@ -55,29 +73,38 @@ const CropCropIdRoute = CropCropIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
   '/demand': typeof DemandRoute
   '/marketplace': typeof MarketplaceRoute
   '/prices': typeof PricesRoute
   '/register': typeof RegisterRoute
+  '/roadmap': typeof RoadmapRoute
+  '/services': typeof ServicesRoute
   '/transport': typeof TransportRoute
   '/crop/$cropId': typeof CropCropIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
   '/demand': typeof DemandRoute
   '/marketplace': typeof MarketplaceRoute
   '/prices': typeof PricesRoute
   '/register': typeof RegisterRoute
+  '/roadmap': typeof RoadmapRoute
+  '/services': typeof ServicesRoute
   '/transport': typeof TransportRoute
   '/crop/$cropId': typeof CropCropIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
   '/demand': typeof DemandRoute
   '/marketplace': typeof MarketplaceRoute
   '/prices': typeof PricesRoute
   '/register': typeof RegisterRoute
+  '/roadmap': typeof RoadmapRoute
+  '/services': typeof ServicesRoute
   '/transport': typeof TransportRoute
   '/crop/$cropId': typeof CropCropIdRoute
 }
@@ -85,38 +112,50 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/admin'
     | '/demand'
     | '/marketplace'
     | '/prices'
     | '/register'
+    | '/roadmap'
+    | '/services'
     | '/transport'
     | '/crop/$cropId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/admin'
     | '/demand'
     | '/marketplace'
     | '/prices'
     | '/register'
+    | '/roadmap'
+    | '/services'
     | '/transport'
     | '/crop/$cropId'
   id:
     | '__root__'
     | '/'
+    | '/admin'
     | '/demand'
     | '/marketplace'
     | '/prices'
     | '/register'
+    | '/roadmap'
+    | '/services'
     | '/transport'
     | '/crop/$cropId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminRoute: typeof AdminRoute
   DemandRoute: typeof DemandRoute
   MarketplaceRoute: typeof MarketplaceRoute
   PricesRoute: typeof PricesRoute
   RegisterRoute: typeof RegisterRoute
+  RoadmapRoute: typeof RoadmapRoute
+  ServicesRoute: typeof ServicesRoute
   TransportRoute: typeof TransportRoute
   CropCropIdRoute: typeof CropCropIdRoute
 }
@@ -128,6 +167,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/demand': {
@@ -158,6 +204,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RegisterRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/roadmap': {
+      id: '/roadmap'
+      path: '/roadmap'
+      fullPath: '/roadmap'
+      preLoaderRoute: typeof RoadmapRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services': {
+      id: '/services'
+      path: '/services'
+      fullPath: '/services'
+      preLoaderRoute: typeof ServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/transport': {
       id: '/transport'
       path: '/transport'
@@ -177,10 +237,13 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminRoute: AdminRoute,
   DemandRoute: DemandRoute,
   MarketplaceRoute: MarketplaceRoute,
   PricesRoute: PricesRoute,
   RegisterRoute: RegisterRoute,
+  RoadmapRoute: RoadmapRoute,
+  ServicesRoute: ServicesRoute,
   TransportRoute: TransportRoute,
   CropCropIdRoute: CropCropIdRoute,
 }
