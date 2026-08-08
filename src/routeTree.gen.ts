@@ -13,6 +13,8 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as DemandRouteImport } from './routes/demand'
 import { Route as MarketplaceRouteImport } from './routes/marketplace'
 import { Route as PricesRouteImport } from './routes/prices'
+import { Route as RegisterRouteImport } from './routes/register'
+import { Route as TransportRouteImport } from './routes/transport'
 import { Route as CropCropIdRouteImport } from './routes/crop.$cropId'
 
 const IndexRoute = IndexRouteImport.update({
@@ -35,6 +37,16 @@ const PricesRoute = PricesRouteImport.update({
   path: '/prices',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RegisterRoute = RegisterRouteImport.update({
+  id: '/register',
+  path: '/register',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TransportRoute = TransportRouteImport.update({
+  id: '/transport',
+  path: '/transport',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CropCropIdRoute = CropCropIdRouteImport.update({
   id: '/crop/$cropId',
   path: '/crop/$cropId',
@@ -46,6 +58,8 @@ export interface FileRoutesByFullPath {
   '/demand': typeof DemandRoute
   '/marketplace': typeof MarketplaceRoute
   '/prices': typeof PricesRoute
+  '/register': typeof RegisterRoute
+  '/transport': typeof TransportRoute
   '/crop/$cropId': typeof CropCropIdRoute
 }
 export interface FileRoutesByTo {
@@ -53,6 +67,8 @@ export interface FileRoutesByTo {
   '/demand': typeof DemandRoute
   '/marketplace': typeof MarketplaceRoute
   '/prices': typeof PricesRoute
+  '/register': typeof RegisterRoute
+  '/transport': typeof TransportRoute
   '/crop/$cropId': typeof CropCropIdRoute
 }
 export interface FileRoutesById {
@@ -61,15 +77,38 @@ export interface FileRoutesById {
   '/demand': typeof DemandRoute
   '/marketplace': typeof MarketplaceRoute
   '/prices': typeof PricesRoute
+  '/register': typeof RegisterRoute
+  '/transport': typeof TransportRoute
   '/crop/$cropId': typeof CropCropIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/demand' | '/marketplace' | '/prices' | '/crop/$cropId'
+  fullPaths:
+    | '/'
+    | '/demand'
+    | '/marketplace'
+    | '/prices'
+    | '/register'
+    | '/transport'
+    | '/crop/$cropId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/demand' | '/marketplace' | '/prices' | '/crop/$cropId'
+  to:
+    | '/'
+    | '/demand'
+    | '/marketplace'
+    | '/prices'
+    | '/register'
+    | '/transport'
+    | '/crop/$cropId'
   id:
-    '__root__' | '/' | '/demand' | '/marketplace' | '/prices' | '/crop/$cropId'
+    | '__root__'
+    | '/'
+    | '/demand'
+    | '/marketplace'
+    | '/prices'
+    | '/register'
+    | '/transport'
+    | '/crop/$cropId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -77,6 +116,8 @@ export interface RootRouteChildren {
   DemandRoute: typeof DemandRoute
   MarketplaceRoute: typeof MarketplaceRoute
   PricesRoute: typeof PricesRoute
+  RegisterRoute: typeof RegisterRoute
+  TransportRoute: typeof TransportRoute
   CropCropIdRoute: typeof CropCropIdRoute
 }
 
@@ -110,6 +151,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PricesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/register': {
+      id: '/register'
+      path: '/register'
+      fullPath: '/register'
+      preLoaderRoute: typeof RegisterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/transport': {
+      id: '/transport'
+      path: '/transport'
+      fullPath: '/transport'
+      preLoaderRoute: typeof TransportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/crop/$cropId': {
       id: '/crop/$cropId'
       path: '/crop/$cropId'
@@ -125,18 +180,10 @@ const rootRouteChildren: RootRouteChildren = {
   DemandRoute: DemandRoute,
   MarketplaceRoute: MarketplaceRoute,
   PricesRoute: PricesRoute,
+  RegisterRoute: RegisterRoute,
+  TransportRoute: TransportRoute,
   CropCropIdRoute: CropCropIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
